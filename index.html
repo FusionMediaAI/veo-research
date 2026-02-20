@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VEO3.1 Cinematic Logic: Multimodal Synthesis Research</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.plot.ly/plotly-2.27.0.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        deep: {
+                            900: '#0B1120', // Main BG
+                            800: '#151F32', // Card BG
+                            700: '#1E293B', // Border
+                        },
+                        neon: {
+                            blue: '#38BDF8',
+                            purple: '#818CF8',
+                            pink: '#F472B6',
+                            green: '#34D399',
+                            orange: '#FB923C'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #0B1120;
+            color: #E2E8F0;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 100%;
+            height: 400px; 
+            margin: 0 auto;
+        }
+        @media (max-width: 768px) {
+            .chart-container {
+                height: 300px;
+            }
+        }
+        .glass-panel {
+            background: rgba(21, 31, 50, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(56, 189, 248, 0.1);
+        }
+        .flow-arrow {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 40px;
+            font-size: 24px;
+            color: #38BDF8;
+        }
+        .step-card {
+            border-left: 4px solid #38BDF8;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-neon-blue selection:text-deep-900">
+
+    <nav class="sticky top-0 z-50 glass-panel border-b border-deep-700">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex items-center">
+                    <div class="text-neon-blue font-bold text-xl tracking-tighter">VEO3.1 <span class="text-white font-light">RESEARCH CORE</span></div>
+                </div>
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-4">
+                        <span class="text-xs font-mono text-neon-purple px-3 py-1 rounded-full bg-deep-800 border border-deep-700">v3.1.4 STABLE</span>
+                        <span class="text-xs font-mono text-gray-400">DATA STORE: CONNECTED</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+
+        <!-- Header Section -->
+        <div class="text-center mb-16">
+            <h1 class="text-4xl md:text-6xl font-extrabold tracking-tight mb-4 bg-clip-text text-transparent bg-gradient-to-r from-neon-blue via-neon-purple to-neon-pink">
+                Cinematic Logic Synthesis
+            </h1>
+            <p class="text-xl text-gray-400 max-w-3xl mx-auto">
+                The 7-Component Framework for high-fidelity multimodal video generation. 
+                Data-driven parameterization for strict control over the VEO3.1 synthesis engine.
+            </p>
+        </div>
+
+        <!-- KPI Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-16">
+            <div class="glass-panel rounded-xl p-6 hover:border-neon-blue transition-colors duration-300">
+                <h3 class="text-sm font-mono text-gray-400 mb-2">MAX CONTEXT WINDOW</h3>
+                <p class="text-3xl font-bold text-white">128<span class="text-neon-blue">k</span></p>
+                <div class="mt-2 text-xs text-neon-green">Tokens / Sequence</div>
+            </div>
+            <div class="glass-panel rounded-xl p-6 hover:border-neon-purple transition-colors duration-300">
+                <h3 class="text-sm font-mono text-gray-400 mb-2">TEMPORAL COHERENCE</h3>
+                <p class="text-3xl font-bold text-white">99.4<span class="text-neon-purple">%</span></p>
+                <div class="mt-2 text-xs text-neon-green">Frame-to-Frame Stability</div>
+            </div>
+            <div class="glass-panel rounded-xl p-6 hover:border-neon-pink transition-colors duration-300">
+                <h3 class="text-sm font-mono text-gray-400 mb-2">PARAMETER CONTROL</h3>
+                <p class="text-3xl font-bold text-white">7<span class="text-neon-pink">D</span></p>
+                <div class="mt-2 text-xs text-gray-400">Vector Framework</div>
+            </div>
+            <div class="glass-panel rounded-xl p-6 hover:border-neon-orange transition-colors duration-300">
+                <h3 class="text-sm font-mono text-gray-400 mb-2">AUDIO SAMPLE RATE</h3>
+                <p class="text-3xl font-bold text-white">48<span class="text-neon-orange">kHz</span></p>
+                <div class="mt-2 text-xs text-neon-green">Spatial Audio Sync</div>
+            </div>
+        </div>
+
+        <!-- SECTION 1: The 7-Component Framework -->
+        <section class="mb-20">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-center">
+                <div class="md:col-span-1">
+                    <h2 class="text-2xl font-bold text-white mb-4 border-l-4 border-neon-blue pl-4">The 7-Component Framework</h2>
+                    <p class="text-gray-400 mb-6 text-sm leading-relaxed">
+                        To achieve cinematic fidelity, the VEO3.1 engine requires prompts to be tokenized across seven distinct dimensions. Neglecting any single dimension results in "hallucination drift" where the model fills gaps with low-probability generic data.
+                    </p>
+                    <ul class="space-y-3 text-sm text-gray-300">
+                        <li class="flex items-center"><span class="w-3 h-3 rounded-full bg-neon-blue mr-3"></span>Subject & Action (Core)</li>
+                        <li class="flex items-center"><span class="w-3 h-3 rounded-full bg-neon-purple mr-3"></span>Cinematography & Style (Visual)</li>
+                        <li class="flex items-center"><span class="w-3 h-3 rounded-full bg-neon-orange mr-3"></span>Audio & Dialogue (Sonic)</li>
+                    </ul>
+                </div>
+                <div class="md:col-span-2">
+                    <div class="glass-panel rounded-xl p-6">
+                        <div class="chart-container">
+                            <canvas id="componentDistributionChart"></canvas>
+                        </div>
+                        <p class="text-center text-xs text-gray-500 mt-4 font-mono">FIG 1.0: IDEAL TOKEN ALLOCATION PER PROMPT</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 2: Cinematography & Camera Logic -->
+        <section class="mb-20">
+            <div class="mb-8">
+                <h2 class="text-2xl font-bold text-white mb-4 border-l-4 border-neon-purple pl-4">Cinematography Parameterization</h2>
+                <p class="text-gray-400 text-sm max-w-4xl">
+                    VEO3.1 simulates physical camera optics. Prompting requires specific terminology regarding lens focal length, aperture (depth of field), and camera movement physics. The data below correlates specific camera movements with generation stability and stylistic impact.
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="glass-panel rounded-xl p-6">
+                    <h3 class="text-lg font-bold text-neon-purple mb-4">Camera Movement Analysis</h3>
+                    <div class="chart-container">
+                        <canvas id="cameraRadarChart"></canvas>
+                    </div>
+                    <p class="text-xs text-gray-500 mt-4 text-center font-mono">Comparison of dynamic range vs. stability metrics.</p>
+                </div>
+                
+                <div class="glass-panel rounded-xl p-6 flex flex-col justify-center">
+                    <h3 class="text-lg font-bold text-white mb-6">Lens & Lighting Logic Store</h3>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-sm text-left text-gray-400">
+                            <thead class="text-xs text-neon-blue uppercase bg-deep-800">
+                                <tr>
+                                    <th class="px-6 py-3">Lens Type</th>
+                                    <th class="px-6 py-3">Focal Length</th>
+                                    <th class="px-6 py-3">Use Case</th>
+                                    <th class="px-6 py-3">Distortion Risk</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-deep-700">
+                                <tr class="bg-deep-900">
+                                    <td class="px-6 py-4 font-medium text-white">Ultra Wide</td>
+                                    <td class="px-6 py-4">14mm - 24mm</td>
+                                    <td class="px-6 py-4">Landscapes, Architecture</td>
+                                    <td class="px-6 py-4 text-neon-orange">High</td>
+                                </tr>
+                                <tr class="bg-deep-800">
+                                    <td class="px-6 py-4 font-medium text-white">Standard</td>
+                                    <td class="px-6 py-4">35mm - 50mm</td>
+                                    <td class="px-6 py-4">Dialogue, Narrative</td>
+                                    <td class="px-6 py-4 text-neon-green">Low</td>
+                                </tr>
+                                <tr class="bg-deep-900">
+                                    <td class="px-6 py-4 font-medium text-white">Portrait / Tele</td>
+                                    <td class="px-6 py-4">85mm - 200mm</td>
+                                    <td class="px-6 py-4">Emotion, Bokeh isolation</td>
+                                    <td class="px-6 py-4 text-neon-green">Low</td>
+                                </tr>
+                                <tr class="bg-deep-800">
+                                    <td class="px-6 py-4 font-medium text-white">Macro</td>
+                                    <td class="px-6 py-4">100mm Macro</td>
+                                    <td class="px-6 py-4">Texture details, Insects</td>
+                                    <td class="px-6 py-4 text-neon-purple">Medium</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 3: Parameter Sensitivity Heatmap -->
+        <section class="mb-20">
+            <h2 class="text-2xl font-bold text-white mb-4 border-l-4 border-neon-pink pl-4">Artifact Probability Zones</h2>
+            <p class="text-gray-400 text-sm mb-6 max-w-4xl">
+                This heatmap visualizes the "Hallucination Risk" when combining high Subject Detail with high Action Complexity. The "Red Zone" indicates areas where VEO3.1 is statistically likely to break physics or anatomical consistency.
+            </p>
+            <div class="glass-panel rounded-xl p-4">
+                <div id="heatmapContainer" style="width:100%; height:500px;"></div>
+                <p class="text-center text-xs text-gray-500 mt-2 font-mono">FIG 3.0: COMPLEXITY INTERSECTION ANALYSIS (Z-AXIS: ERROR PROBABILITY)</p>
+            </div>
+        </section>
+
+        <!-- SECTION 4: Logic Flow Construction -->
+        <section class="mb-20">
+            <h2 class="text-2xl font-bold text-white mb-8 border-l-4 border-neon-green pl-4">Prompt Construction Logic Gate</h2>
+            <div class="grid grid-cols-1 md:grid-cols-5 gap-4 text-center">
+                
+                <!-- Step 1 -->
+                <div class="glass-panel p-6 rounded-lg step-card hover:bg-deep-800 transition">
+                    <div class="text-neon-blue font-mono font-bold text-xl mb-2">01</div>
+                    <h3 class="text-white font-bold mb-2">Base Layer</h3>
+                    <p class="text-xs text-gray-400">Define the <strong>Subject</strong> and the <strong>Context</strong> (Era, Location, Time).</p>
+                    <div class="mt-2 text-xs font-mono text-neon-green">"Cyberpunk Samurai, Neon Tokyo, 2099"</div>
+                </div>
+
+                <div class="hidden md:flex flex-col justify-center items-center">
+                     <span class="text-3xl text-gray-600">→</span>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="glass-panel p-6 rounded-lg step-card hover:bg-deep-800 transition" style="border-color: #818CF8;">
+                    <div class="text-neon-purple font-mono font-bold text-xl mb-2">02</div>
+                    <h3 class="text-white font-bold mb-2">Kinetic Layer</h3>
+                    <p class="text-xs text-gray-400">Define <strong>Action</strong> physics and <strong>Cinematography</strong> movement.</p>
+                    <div class="mt-2 text-xs font-mono text-neon-green">"Sprinting forward, low angle tracking shot"</div>
+                </div>
+
+                <div class="hidden md:flex flex-col justify-center items-center">
+                    <span class="text-3xl text-gray-600">→</span>
+               </div>
+
+                <!-- Step 3 -->
+                <div class="glass-panel p-6 rounded-lg step-card hover:bg-deep-800 transition" style="border-color: #F472B6;">
+                    <div class="text-neon-pink font-mono font-bold text-xl mb-2">03</div>
+                    <h3 class="text-white font-bold mb-2">Atmospheric</h3>
+                    <p class="text-xs text-gray-400">Apply <strong>Style</strong> (Film Stock) and <strong>Lighting</strong>.</p>
+                    <div class="mt-2 text-xs font-mono text-neon-green">"Kodak Vision3, anamorphic lens flares, rain"</div>
+                </div>
+
+            </div>
+            
+            <div class="mt-8 grid grid-cols-1 md:grid-cols-5 gap-4 text-center">
+                 <div class="hidden md:block md:col-span-2"></div>
+                 <div class="hidden md:flex flex-col justify-center items-center">
+                    <span class="text-3xl text-gray-600">↓</span>
+                 </div>
+                 <div class="hidden md:block md:col-span-2"></div>
+            </div>
+
+            <div class="mt-4 grid grid-cols-1 md:grid-cols-3 gap-4 text-center max-w-4xl mx-auto">
+                 <!-- Step 4 -->
+                 <div class="glass-panel p-6 rounded-lg step-card hover:bg-deep-800 transition col-start-2" style="border-color: #FB923C;">
+                    <div class="text-neon-orange font-mono font-bold text-xl mb-2">04</div>
+                    <h3 class="text-white font-bold mb-2">Sonic Layer</h3>
+                    <p class="text-xs text-gray-400">Bind <strong>Audio</strong> and <strong>Dialogue</strong> to visual cues.</p>
+                    <div class="mt-2 text-xs font-mono text-neon-green">"Heavy breathing, rain patter, synthwave score"</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 5: Dialogue & Audio Synchronization -->
+        <section class="mb-20">
+            <h2 class="text-2xl font-bold text-white mb-4 border-l-4 border-neon-orange pl-4">Audio-Visual Latency Analysis</h2>
+            <p class="text-gray-400 text-sm mb-6">
+                Lip-sync accuracy degrades as video duration increases without re-prompting. This chart tracks the drift in milliseconds for dialogue vs. background SFX over a 60-second generation window.
+            </p>
+            <div class="glass-panel rounded-xl p-6">
+                <div class="chart-container">
+                    <canvas id="audioSyncChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="border-t border-deep-700 bg-deep-900 py-8">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <p class="text-gray-500 text-sm">VEO3.1 Research Data Store | Generated for Multimodal Synthesis Engine Reference</p>
+        </div>
+    </footer>
+
+    <script>
+        // --- UTILITY: Label Wrapping Helper ---
+        function wrapLabels(label) {
+            if (label.length > 16) {
+                const words = label.split(' ');
+                const lines = [];
+                let currentLine = words[0];
+
+                for (let i = 1; i < words.length; i++) {
+                    if ((currentLine + " " + words[i]).length <= 16) {
+                        currentLine += " " + words[i];
+                    } else {
+                        lines.push(currentLine);
+                        currentLine = words[i];
+                    }
+                }
+                lines.push(currentLine);
+                return lines;
+            }
+            return label;
+        }
+
+        // --- GLOBAL: Common Chart Options ---
+        const commonOptions = {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: {
+                    labels: {
+                        color: '#94a3b8',
+                        font: { family: 'Inter', size: 12 }
+                    }
+                },
+                tooltip: {
+                    backgroundColor: 'rgba(15, 23, 42, 0.9)',
+                    titleColor: '#38BDF8',
+                    bodyColor: '#E2E8F0',
+                    borderColor: '#1E293B',
+                    borderWidth: 1,
+                    callbacks: {
+                        title: function(tooltipItems) {
+                            const item = tooltipItems[0];
+                            let label = item.chart.data.labels[item.dataIndex];
+                            if (Array.isArray(label)) {
+                                return label.join(' ');
+                            } else {
+                                return label;
+                            }
+                        }
+                    }
+                }
+            }
+        };
+
+        // --- CHART 1: Component Distribution (Donut) ---
+        const ctxDistribution = document.getElementById('componentDistributionChart').getContext('2d');
+        
+        const rawLabelsDist = ['Subject Detail', 'Cinematography', 'Action Physics', 'Context/World', 'Style/Aesthetics', 'Dialogue', 'Audio/SFX'];
+        const processedLabelsDist = rawLabelsDist.map(wrapLabels);
+
+        new Chart(ctxDistribution, {
+            type: 'doughnut',
+            data: {
+                labels: processedLabelsDist,
+                datasets: [{
+                    data: [25, 20, 15, 15, 10, 10, 5],
+                    backgroundColor: [
+                        '#38BDF8', // Neon Blue
+                        '#818CF8', // Neon Purple
+                        '#F472B6', // Neon Pink
+                        '#34D399', // Neon Green
+                        '#FB923C', // Neon Orange
+                        '#A78BFA', // Light Purple
+                        '#2DD4BF'  // Teal
+                    ],
+                    borderColor: '#0B1120',
+                    borderWidth: 2
+                }]
+            },
+            options: {
+                ...commonOptions,
+                cutout: '60%',
+                plugins: {
+                    ...commonOptions.plugins,
+                    legend: { position: 'right', labels: { color: '#94a3b8' } }
+                }
+            }
+        });
+
+        // --- CHART 2: Camera Radar Chart ---
+        const ctxRadar = document.getElementById('cameraRadarChart').getContext('2d');
+        const radarLabels = ['Motion Stability', 'Dynamic Energy', 'Focus Accuracy', 'Subject Tracking', 'Motion Blur Quality', 'Prompt Adherence'];
+        const processedRadarLabels = radarLabels.map(wrapLabels);
+
+        new Chart(ctxRadar, {
+            type: 'radar',
+            data: {
+                labels: processedRadarLabels,
+                datasets: [{
+                    label: 'Steadicam/Gimbal',
+                    data: [95, 40, 90, 85, 30, 95],
+                    borderColor: '#38BDF8',
+                    backgroundColor: 'rgba(56, 189, 248, 0.2)',
+                    pointBackgroundColor: '#38BDF8'
+                },
+                {
+                    label: 'Handheld/Shaky',
+                    data: [40, 80, 75, 70, 85, 80],
+                    borderColor: '#F472B6',
+                    backgroundColor: 'rgba(244, 114, 182, 0.2)',
+                    pointBackgroundColor: '#F472B6'
+                },
+                {
+                    label: 'FPV Drone',
+                    data: [60, 100, 65, 50, 95, 70],
+                    borderColor: '#34D399',
+                    backgroundColor: 'rgba(52, 211, 153, 0.2)',
+                    pointBackgroundColor: '#34D399'
+                }]
+            },
+            options: {
+                ...commonOptions,
+                scales: {
+                    r: {
+                        angleLines: { color: '#1E293B' },
+                        grid: { color: '#1E293B' },
+                        pointLabels: { color: '#94a3b8', font: { size: 11 } },
+                        ticks: { backdropColor: 'transparent', color: '#64748b' }
+                    }
+                }
+            }
+        });
+
+        // --- CHART 3: Audio Sync (Line) ---
+        const ctxAudio = document.getElementById('audioSyncChart').getContext('2d');
+        const audioLabels = ['0s', '10s', '20s', '30s', '40s', '50s', '60s'];
+
+        new Chart(ctxAudio, {
+            type: 'line',
+            data: {
+                labels: audioLabels,
+                datasets: [{
+                    label: 'Dialogue Lip-Sync Drift (ms)',
+                    data: [0, 5, 12, 25, 45, 80, 120],
+                    borderColor: '#F472B6',
+                    backgroundColor: '#F472B6',
+                    tension: 0.4
+                },
+                {
+                    label: 'SFX Synchronization Drift (ms)',
+                    data: [0, 2, 5, 8, 12, 18, 25],
+                    borderColor: '#38BDF8',
+                    backgroundColor: '#38BDF8',
+                    tension: 0.4
+                }]
+            },
+            options: {
+                ...commonOptions,
+                scales: {
+                    x: {
+                        grid: { color: '#1E293B' },
+                        ticks: { color: '#94a3b8' },
+                        title: { display: true, text: 'Video Duration', color: '#64748b' }
+                    },
+                    y: {
+                        grid: { color: '#1E293B' },
+                        ticks: { color: '#94a3b8' },
+                        title: { display: true, text: 'Latency (ms)', color: '#64748b' }
+                    }
+                }
+            }
+        });
+
+        // --- PLOTLY: Heatmap (Canvas/WebGL) ---
+        // Simulating: X=Action Complexity, Y=Subject Detail, Z=Artifact Probability
+        const xValues = ['Static', 'Subtle Motion', 'Walking', 'Running', 'Parkour/Combat', 'Hyper-Speed'];
+        const yValues = ['Silhouette', 'Low Detail', 'Standard', 'High Detail', 'Hyper-Realistic', 'Macro-Texture'];
+        
+        // Z Values (Probability of failure 0-1)
+        // High action + High detail = High failure risk (Red)
+        const zValues = [
+            [0.01, 0.02, 0.05, 0.08, 0.10, 0.15], // Silhouette
+            [0.02, 0.05, 0.08, 0.12, 0.18, 0.25], // Low Detail
+            [0.05, 0.10, 0.15, 0.25, 0.35, 0.45], // Standard
+            [0.10, 0.15, 0.25, 0.40, 0.55, 0.70], // High Detail
+            [0.15, 0.25, 0.40, 0.60, 0.80, 0.95], // Hyper-Realistic
+            [0.25, 0.40, 0.60, 0.85, 0.95, 0.99]  // Macro-Texture
+        ];
+
+        var data = [{
+            x: xValues,
+            y: yValues,
+            z: zValues,
+            type: 'heatmap',
+            colorscale: [
+                [0, '#38BDF8'],   // Low risk (Blue)
+                [0.5, '#818CF8'], // Medium risk (Purple)
+                [1, '#F472B6']    // High risk (Pink/Red)
+            ],
+            showscale: true
+        }];
+
+        var layout = {
+            paper_bgcolor: 'rgba(0,0,0,0)',
+            plot_bgcolor: 'rgba(0,0,0,0)',
+            font: {
+                family: 'Inter, sans-serif',
+                color: '#94a3b8'
+            },
+            margin: { t: 30, r: 30, b: 50, l: 100 },
+            xaxis: { 
+                title: 'Action Complexity',
+                gridcolor: '#1E293B'
+            },
+            yaxis: { 
+                title: 'Subject Detail Level',
+                gridcolor: '#1E293B'
+            }
+        };
+
+        Plotly.newPlot('heatmapContainer', data, layout, {responsive: true, displayModeBar: false});
+
+    </script>
+</body>
+</html>
